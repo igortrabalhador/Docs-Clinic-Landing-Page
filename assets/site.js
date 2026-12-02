@@ -207,6 +207,60 @@ document.querySelectorAll('.loc__load').forEach((btn) => {
   });
 });
 
+/* ---------------------------------------------------------------- 8. treatment result sliders
+   touch: native scroll with snap; mouse: drag 1:1, the release velocity picks the slide (Apple's projection);
+   buttons and arrow keys step one slide; the counter and the buttons follow the scroll */
+document.querySelectorAll('[data-slider]').forEach((box) => {
+  const track = box.querySelector('.tx__track');
+  const slides = track.children;
+  const count = box.querySelector('.tx__count b');
+  const [prev, next] = box.querySelectorAll('.tx__btn');
+  const w = () => track.clientWidth;
+  const idx = () => Math.round(track.scrollLeft / w());
+  const go = (i) => {
+    const t = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: t * w(), behavior: reduce.matches ? 'auto' : 'smooth' });
+  };
+  const sync = () => {
+    const i = idx();
+    count.textContent = i + 1;
+    prev.disabled = i <= 0;
+    next.disabled = i >= slides.length - 1;
+  };
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); box.classList.add('is-touched'); }, { passive: true });
+  prev.addEventListener('click', () => go(idx() - 1));
+  next.addEventListener('click', () => go(idx() + 1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+  });
+  // mouse drag (touch keeps the native swipe)
+  let down = false, x0 = 0, s0 = 0, hist = [];
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; x0 = e.clientX; s0 = track.scrollLeft; hist = [[e.timeStamp, e.clientX]];
+    track.setPointerCapture(e.pointerId); track.classList.add('is-dragging');
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    track.scrollLeft = s0 - (e.clientX - x0);
+    hist.push([e.timeStamp, e.clientX]); if (hist.length > 6) hist.shift();
+  });
+  const up = () => {
+    if (!down) return;
+    down = false; track.classList.remove('is-dragging');
+    const [t0, a] = hist[0], [t1, b] = hist[hist.length - 1];
+    const v = t1 > t0 ? ((b - a) / (t1 - t0)) * 1000 : 0;
+    go(Math.round((track.scrollLeft - project(v)) / w()));
+  };
+  track.addEventListener('pointerup', up);
+  track.addEventListener('pointercancel', up);
+  track.addEventListener('click', (e) => { if (Math.abs(track.scrollLeft - s0) > 6) e.preventDefault(); }, true);
+  addEventListener('resize', () => { track.scrollLeft = idx() * w(); });
+  sync();
+});
+
 /* ---------------------------------------------------------------- 7. header: folds its info line once the page scrolls */
 {
   let ticking = false;

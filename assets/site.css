@@ -135,21 +135,42 @@ html.is-scrolled .nav--docs .nav__logo img { transform: scale(.9); }
 .ticker.is-paused .i-play { display: block; }
 @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } .ticker__pause { display: none; } }
 
-/* ---------- treatments: numbered cards, the picture under an arch */
-.treat { row-gap: 32px; }
-.treat > li { display: flex; }
-.treat__card { display: flex; flex-direction: column; width: 100%; padding: 12px 12px 20px; border-radius: 24px; background: var(--ivory); color: inherit; text-decoration: none; box-shadow: 0 1px 0 rgb(46 33 25 / .04); }
-.treat__pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 200px 200px 14px 14px; background: var(--sand); }
-.treat__pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.23, 1, .32, 1); }
-@media (hover: hover) and (pointer: fine) { .treat__card:hover .treat__pic > img { transform: scale(1.03); } }
-.treat__n { margin: 20px 8px 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--mocha); }
-.treat__card > h3 { margin: 6px 8px 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: -0.01em; }
-.treat__card > p { margin: 8px 8px 0; color: var(--ink); line-height: 1.55; }
-.treat__go { margin: auto 8px 0; padding-top: 16px; font-weight: 700; font-size: var(--t-small); color: var(--espresso); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-.treat__go::after { content: ""; width: 28px; height: 1px; background: currentColor; transform: scaleX(.64); transform-origin: left center; transition: transform 150ms cubic-bezier(.23, 1, .32, 1); }
-@media (hover: hover) and (pointer: fine) { .treat__card:hover .treat__go::after { transform: scaleX(1); } }
-@media (max-width: 1023px) { .treat > li { grid-column: span 6; } }
-@media (max-width: 639px) { .treat > li { grid-column: 1 / -1; } .treat__pic { aspect-ratio: 1 / 1; } }
+/* ---------- treatments: two by two, a large photo per card with that treatment's results to swipe through */
+.tx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
+.tx__card { display: flex; flex-direction: column; padding: 12px; border-radius: 30px; background: var(--ivory); box-shadow: 0 30px 60px -48px rgb(61 43 33 / .45); }
+.tx__media { position: relative; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden; background: var(--sand); isolation: isolate; }
+.tx__track { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tx__track::-webkit-scrollbar { display: none; }
+.tx__track:focus-visible { outline: 2px solid var(--espresso); outline-offset: -4px; }
+.tx__slide { flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.tx__slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+[data-slider] .tx__track { cursor: grab; }
+[data-slider] .tx__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.tx__nav { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgb(247 245 240 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 24px -14px rgb(46 33 25 / .5); }
+.tx__btn { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--espresso); cursor: pointer; transition: background-color 150ms ease, transform 120ms cubic-bezier(.23, 1, .32, 1), opacity 150ms ease; }
+.tx__btn svg { width: 16px; height: 16px; }
+.tx__btn:disabled { opacity: .3; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) { .tx__btn:not(:disabled):hover { background: rgb(79 57 44 / .1); } }
+.tx__btn:not(:disabled):active { transform: scale(.92); }
+.tx__count { min-width: 44px; text-align: center; font-size: 13px; letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tx__count b { color: var(--ink); font-weight: 700; }
+.tx__hint { position: absolute; left: 14px; bottom: 18px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: rgb(46 33 25 / .55); color: var(--cream); font-size: 13px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none; transition: opacity 300ms ease; }
+.tx__media.is-touched .tx__hint { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .tx__hint { display: none; } }
+.tx__body { display: flex; flex-direction: column; flex: 1; padding: 22px 14px 6px; }
+.tx__n { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--mocha); }
+.tx__body h3 { margin-top: 6px; font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 1.2vw + 14px, 32px); letter-spacing: -0.015em; }
+.tx__body p { margin-top: 10px; max-width: 46ch; line-height: 1.6; color: var(--ink); }
+.tx__go { align-self: flex-start; margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: var(--t-small); color: var(--espresso); text-decoration: none; }
+.tx__go::after { content: ""; width: 28px; height: 1px; background: currentColor; transform: scaleX(.64); transform-origin: left center; transition: transform 150ms cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .tx__go:hover::after { transform: scaleX(1); } }
+@media (max-width: 767px) {
+  .tx { grid-template-columns: minmax(0, 1fr); }
+  .tx__media { aspect-ratio: 1 / 1; }
+  .tx__body { align-items: center; text-align: center; }
+  .tx__body p { margin-inline: auto; }
+  .tx__go { align-self: center; }
+}
 
 /* ---------- the DOCS (espresso band): the two portraits are the "(" and ")" of the logo */
 .docs { align-items: center; }
@@ -182,6 +203,11 @@ html.is-scrolled .nav--docs .nav__logo img { transform: scale(.9); }
 .mo-pc__visual { margin: 0; }
 .mo-pc__visual img, #experiencia .mo-pc__visuals img { border-radius: 28px; width: 100%; height: auto; }
 #experiencia .mo-pc__visuals { border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -48px rgb(61 43 33 / .55); }
+/* the photographs are portraits: a 4:5 frame as tall as the screen allows, centred in its column */
+#experiencia.is-live .mo-pc__visuals { aspect-ratio: 4 / 5; width: auto; height: min(calc(100svh - var(--nav) - 96px), 680px); max-height: none; justify-self: center; align-self: center; }
+#experiencia.is-live .mo-pc__visual > img { height: 100%; object-fit: cover; border-radius: 0; }
+#experiencia:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 5; max-height: 56svh; object-fit: cover; }
+@media (max-width: 639px) { #experiencia:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 5; max-height: 62svh; } }
 
 /* ---------- patient stories (greige band) */
 .stories { align-items: center; }
@@ -361,8 +387,6 @@ main > section#localizacao.band.band { min-height: 0; }
   .hx .btn-row { justify-content: center; }
   .trust { flex-direction: column; justify-content: center; gap: 8px; margin-inline: auto; text-align: center; }
   /* treatments */
-  .treat__card { text-align: center; }
-  .treat__go { align-self: center; }
   /* the DOCS */
   .docs__text { text-align: center; }
   .docs__text .mo-wh__text { margin-inline: auto; }

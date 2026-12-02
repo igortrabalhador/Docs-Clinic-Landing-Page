@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/Lato-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Lato-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Lato-LightItalic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="assets/img/docs-hero-phone-420.webp 420w, assets/img/docs-hero-phone-720.webp 720w" imagesizes="(max-width: 1023px) 92vw, 520px">
+<link rel="preload" as="image" imagesrcset="assets/img/hero-docs-420.webp 420w, assets/img/hero-docs-720.webp 720w, assets/img/hero-docs-1200.webp 1200w" imagesizes="(max-width: 1023px) 92vw, 520px">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -62,7 +62,7 @@
   "@type": "Dentist",
   "name": "DOCS Clinic",
   "description": "Odontologia estética na Berrini, São Paulo.",
-  "image": "https://igortrabalhador.github.io/Docs-Clinic-Landing-Page/assets/img/docs-hero-1280.webp",
+  "image": "https://igortrabalhador.github.io/Docs-Clinic-Landing-Page/assets/img/hero-docs-1200.webp",
   "telephone": "+55 11 97498-0207",
   "address": { "@type": "PostalAddress", "streetAddress": "Av. Engenheiro Luís Carlos Berrini, 1748, conj. 2505", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04571-010", "addressCountry": "BR" },
   "openingHoursSpecification": [
@@ -118,8 +118,8 @@
       </div>
       <figure class="hx__photo" data-enter-media>
         <picture>
-          <source media="(max-width: 1023px)" srcset="assets/img/docs-hero-phone-420.webp 420w, assets/img/docs-hero-phone-720.webp 720w" sizes="92vw" width="720" height="1200">
-          <img src="assets/img/docs-hero-phone-720.webp" srcset="assets/img/docs-hero-phone-420.webp 420w, assets/img/docs-hero-phone-720.webp 720w" sizes="520px" width="720" height="1200" alt="Dra. Mariana Mascarenhas e Dr. Daniel Ravagnani, de jaleco branco, na sala da DOCS com vista para São Paulo" fetchpriority="high" data-source="client" data-subject="os dois doutores da DOCS">
+          
+          <img src="assets/img/hero-docs-720.webp" srcset="assets/img/hero-docs-420.webp 420w, assets/img/hero-docs-720.webp 720w, assets/img/hero-docs-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, 520px" width="1200" height="1600" alt="Dra. Mariana Mascarenhas e Dr. Daniel Ravagnani, de jaleco branco, ao lado da cadeira de atendimento da DOCS" fetchpriority="high" data-source="client" data-subject="os dois doutores da DOCS">
         </picture>
         <a class="hx__play" href="https://www.instagram.com/reel/DTd70xPDhfl/" target="_blank" rel="noopener" data-reel="DTd70xPDhfl" data-reel-title="Conheça a experiência DOCS">
           <span class="hx__disc" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
@@ -149,42 +149,84 @@
         <h2 id="trat-h">O que você deseja <em>transformar</em> no seu sorriso?</h2>
         <p>Conheça algumas das soluções planejadas pela DOCS de acordo com as necessidades de cada sorriso.</p>
       </div>
-      <ul class="grid treat" role="list">
-        <li class="span-3">
-          <a class="card treat__card" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20Invisalign." target="_blank" rel="noopener" data-cta="tratamento-invisalign">
-            <div class="treat__pic"><img src="assets/img/trat-invisalign-560.webp" srcset="assets/img/trat-invisalign-560.webp 560w, assets/img/trat-invisalign-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" width="960" height="1248" alt="Mulher sorrindo segura um alinhador transparente" loading="lazy" data-source="library" data-subject="alinhador transparente"></div>
-            <span class="treat__n">01</span>
+      <ul class="tx" role="list">
+        <li class="tx__card">
+          <div class="tx__media">
+            <div class="tx__track">
+              <figure class="tx__slide"><img src="assets/img/caso-invisalign-1-640.webp" srcset="assets/img/caso-invisalign-1-640.webp 640w, assets/img/caso-invisalign-1-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Mulher sorrindo segura um alinhador transparente (imagem ilustrativa)" loading="lazy" draggable="false" data-source="library" data-subject="Mulher sorrindo segura um alinhador transparente (imagem ilustrativa)"></figure>
+            </div>
+          </div>
+          <div class="tx__body">
+            <span class="tx__n">01</span>
             <h3>Invisalign</h3>
             <p>Alinhadores transparentes para corrigir o posicionamento dos dentes com mais discrição no dia a dia.</p>
-            <span class="treat__go">Agendar avaliação</span>
-          </a>
+            <a class="tx__go" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20Invisalign." target="_blank" rel="noopener" data-cta="tratamento-invisalign">Agendar avaliação</a>
+          </div>
         </li>
-        <li class="span-3">
-          <a class="card treat__card" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20lentes%20de%20porcelana." target="_blank" rel="noopener" data-cta="tratamento-porcelana">
-            <div class="treat__pic"><img src="assets/img/trat-porcelana-560.webp" srcset="assets/img/trat-porcelana-560.webp 560w, assets/img/trat-porcelana-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" width="960" height="1248" alt="Paciente da DOCS sorrindo, caso de lentes de porcelana" loading="lazy" data-source="client" data-subject="caso de lentes de porcelana"></div>
-            <span class="treat__n">02</span>
+        <li class="tx__card">
+          <div class="tx__media" data-slider>
+            <div class="tx__track" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Resultados de lentes de porcelana, 5 fotos">
+              <figure class="tx__slide" aria-label="1 de 5"><img src="assets/img/caso-porcelana-1-640.webp" srcset="assets/img/caso-porcelana-1-640.webp 640w, assets/img/caso-porcelana-1-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Paciente da DOCS sorrindo após lentes de porcelana" loading="lazy" draggable="false" data-source="client" data-subject="Paciente da DOCS sorrindo após lentes de porcelana"></figure>
+              <figure class="tx__slide" aria-label="2 de 5"><img src="assets/img/caso-porcelana-2-640.webp" srcset="assets/img/caso-porcelana-2-640.webp 640w, assets/img/caso-porcelana-2-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Paciente da DOCS sorrindo de perfil após lentes de porcelana" loading="lazy" draggable="false" data-source="client" data-subject="Paciente da DOCS sorrindo de perfil após lentes de porcelana"></figure>
+              <figure class="tx__slide" aria-label="3 de 5"><img src="assets/img/caso-porcelana-3-640.webp" srcset="assets/img/caso-porcelana-3-640.webp 640w, assets/img/caso-porcelana-3-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Paciente da DOCS sorrindo após lentes de porcelana" loading="lazy" draggable="false" data-source="client" data-subject="Paciente da DOCS sorrindo após lentes de porcelana"></figure>
+              <figure class="tx__slide" aria-label="4 de 5"><img src="assets/img/caso-porcelana-4-640.webp" srcset="assets/img/caso-porcelana-4-640.webp 640w, assets/img/caso-porcelana-4-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso em close após lentes de porcelana" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso em close após lentes de porcelana"></figure>
+              <figure class="tx__slide" aria-label="5 de 5"><img src="assets/img/caso-porcelana-5-640.webp" srcset="assets/img/caso-porcelana-5-640.webp 640w, assets/img/caso-porcelana-5-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso com batom vermelho após lentes de porcelana" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso com batom vermelho após lentes de porcelana"></figure>
+            </div>
+            <div class="tx__nav">
+              <button class="tx__btn" type="button" data-dir="-1" aria-label="Resultado anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span class="tx__count" aria-live="polite"><b>1</b> / 5</span>
+              <button class="tx__btn" type="button" data-dir="1" aria-label="Próximo resultado"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <span class="tx__hint" aria-hidden="true">Deslize para ver mais resultados</span>
+          </div>
+          <div class="tx__body">
+            <span class="tx__n">02</span>
             <h3>Lentes de porcelana</h3>
             <p>Para quem deseja ajustar forma, proporção e cor com planejamento personalizado e foco em naturalidade.</p>
-            <span class="treat__go">Agendar avaliação</span>
-          </a>
+            <a class="tx__go" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20lentes%20de%20porcelana." target="_blank" rel="noopener" data-cta="tratamento-porcelana">Agendar avaliação</a>
+          </div>
         </li>
-        <li class="span-3">
-          <a class="card treat__card" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20lentes%20h%C3%ADbridas." target="_blank" rel="noopener" data-cta="tratamento-hibridas">
-            <div class="treat__pic"><img src="assets/img/trat-hibridas-560.webp" srcset="assets/img/trat-hibridas-560.webp 560w, assets/img/trat-hibridas-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" width="960" height="1248" alt="Sorriso de paciente da DOCS, caso de lentes híbridas" loading="lazy" data-source="client" data-subject="caso de lentes híbridas"></div>
-            <span class="treat__n">03</span>
+        <li class="tx__card">
+          <div class="tx__media" data-slider>
+            <div class="tx__track" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Resultados de lentes híbridas, 2 fotos">
+              <figure class="tx__slide" aria-label="1 de 2"><img src="assets/img/caso-hibrida-1-640.webp" srcset="assets/img/caso-hibrida-1-640.webp 640w, assets/img/caso-hibrida-1-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso de frente após lentes híbridas" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso de frente após lentes híbridas"></figure>
+              <figure class="tx__slide" aria-label="2 de 2"><img src="assets/img/caso-hibrida-2-640.webp" srcset="assets/img/caso-hibrida-2-640.webp 640w, assets/img/caso-hibrida-2-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso de perfil após lentes híbridas" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso de perfil após lentes híbridas"></figure>
+            </div>
+            <div class="tx__nav">
+              <button class="tx__btn" type="button" data-dir="-1" aria-label="Resultado anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span class="tx__count" aria-live="polite"><b>1</b> / 2</span>
+              <button class="tx__btn" type="button" data-dir="1" aria-label="Próximo resultado"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <span class="tx__hint" aria-hidden="true">Deslize para ver mais resultados</span>
+          </div>
+          <div class="tx__body">
+            <span class="tx__n">03</span>
             <h3>Lentes híbridas</h3>
             <p>Uma alternativa estética planejada conforme as características do sorriso e os objetivos do tratamento.</p>
-            <span class="treat__go">Agendar avaliação</span>
-          </a>
+            <a class="tx__go" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20lentes%20h%C3%ADbridas." target="_blank" rel="noopener" data-cta="tratamento-hibrida">Agendar avaliação</a>
+          </div>
         </li>
-        <li class="span-3">
-          <a class="card treat__card" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20lentes%20em%20resina." target="_blank" rel="noopener" data-cta="tratamento-resina">
-            <div class="treat__pic"><img src="assets/img/trat-resina-560.webp" srcset="assets/img/trat-resina-560.webp 560w, assets/img/trat-resina-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" width="960" height="1248" alt="Paciente da DOCS sorrindo, caso de lentes em resina" loading="lazy" data-source="client" data-subject="caso de lentes em resina"></div>
-            <span class="treat__n">04</span>
+        <li class="tx__card">
+          <div class="tx__media" data-slider>
+            <div class="tx__track" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Resultados de lentes em resina, 4 fotos">
+              <figure class="tx__slide" aria-label="1 de 4"><img src="assets/img/caso-resina-1-640.webp" srcset="assets/img/caso-resina-1-640.webp 640w, assets/img/caso-resina-1-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Paciente da DOCS sorrindo após lentes em resina" loading="lazy" draggable="false" data-source="client" data-subject="Paciente da DOCS sorrindo após lentes em resina"></figure>
+              <figure class="tx__slide" aria-label="2 de 4"><img src="assets/img/caso-resina-2-640.webp" srcset="assets/img/caso-resina-2-640.webp 640w, assets/img/caso-resina-2-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso em close após lentes em resina" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso em close após lentes em resina"></figure>
+              <figure class="tx__slide" aria-label="3 de 4"><img src="assets/img/caso-resina-3-640.webp" srcset="assets/img/caso-resina-3-640.webp 640w, assets/img/caso-resina-3-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso de perfil após lentes em resina" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso de perfil após lentes em resina"></figure>
+              <figure class="tx__slide" aria-label="4 de 4"><img src="assets/img/caso-resina-4-640.webp" srcset="assets/img/caso-resina-4-640.webp 640w, assets/img/caso-resina-4-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 620px" width="1200" height="960" alt="Sorriso de perfil após lentes em resina" loading="lazy" draggable="false" data-source="client" data-subject="Sorriso de perfil após lentes em resina"></figure>
+            </div>
+            <div class="tx__nav">
+              <button class="tx__btn" type="button" data-dir="-1" aria-label="Resultado anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span class="tx__count" aria-live="polite"><b>1</b> / 4</span>
+              <button class="tx__btn" type="button" data-dir="1" aria-label="Próximo resultado"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <span class="tx__hint" aria-hidden="true">Deslize para ver mais resultados</span>
+          </div>
+          <div class="tx__body">
+            <span class="tx__n">04</span>
             <h3>Lentes em resina</h3>
             <p>Transformação direta, esculpida dente a dente para equilibrar forma, textura, cor e proporção.</p>
-            <span class="treat__go">Agendar avaliação</span>
-          </a>
+            <a class="tx__go" href="https://wa.me/5511974980207?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20para%20lentes%20em%20resina." target="_blank" rel="noopener" data-cta="tratamento-resina">Agendar avaliação</a>
+          </div>
         </li>
       </ul>
     </div>
@@ -201,13 +243,13 @@
       </div>
       <ul class="docs__people" role="list">
         <li class="person-tile span-3">
-          <div class="person-tile__pic person-tile__pic--l"><img src="assets/img/dra-mariana-600.webp" srcset="assets/img/dra-mariana-360.webp 360w, assets/img/dra-mariana-600.webp 600w" sizes="(max-width: 1023px) 45vw, 300px" width="600" height="800" alt="Retrato da Dra. Mariana Mascarenhas" loading="lazy" data-source="client" data-subject="Dra. Mariana"></div>
+          <div class="person-tile__pic person-tile__pic--l"><img src="assets/img/dra-mariana-600.webp" srcset="assets/img/dra-mariana-360.webp 360w, assets/img/dra-mariana-600.webp 600w, assets/img/dra-mariana-900.webp 900w" sizes="(max-width: 1023px) 45vw, 300px" width="600" height="800" alt="Retrato da Dra. Mariana Mascarenhas" loading="lazy" data-source="client" data-subject="Dra. Mariana"></div>
           <h3>Dra. Mariana Mascarenhas</h3>
           <p>Cirurgiã-dentista</p>
           <a class="link" href="https://www.instagram.com/dramariana.mascarenhas/" target="_blank" rel="noopener" aria-label="Instagram da Dra. Mariana Mascarenhas">Instagram</a>
         </li>
         <li class="person-tile span-3">
-          <div class="person-tile__pic person-tile__pic--r"><img src="assets/img/dr-daniel-600.webp" srcset="assets/img/dr-daniel-360.webp 360w, assets/img/dr-daniel-600.webp 600w" sizes="(max-width: 1023px) 45vw, 300px" width="600" height="800" alt="Retrato do Dr. Daniel Ravagnani" loading="lazy" data-source="client" data-subject="Dr. Daniel"></div>
+          <div class="person-tile__pic person-tile__pic--r"><img src="assets/img/dr-daniel-600.webp" srcset="assets/img/dr-daniel-360.webp 360w, assets/img/dr-daniel-600.webp 600w, assets/img/dr-daniel-900.webp 900w" sizes="(max-width: 1023px) 45vw, 300px" width="600" height="800" alt="Retrato do Dr. Daniel Ravagnani" loading="lazy" data-source="client" data-subject="Dr. Daniel"></div>
           <h3>Dr. Daniel Ravagnani</h3>
           <p>Cirurgião-dentista, lentes de contato dental</p>
           <a class="link" href="https://www.instagram.com/drdanielravagnani/" target="_blank" rel="noopener" aria-label="Instagram do Dr. Daniel Ravagnani">Instagram</a>
@@ -226,22 +268,22 @@
           <li class="mo-pc__step">
             <h3><span class="step__n">01</span>Avaliação</h3>
             <p>Entender o que incomoda você e o que deseja melhorar.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/jornada-avaliacao-1400.webp" srcset="assets/img/jornada-avaliacao-800.webp 800w, assets/img/jornada-avaliacao-1400.webp 1400w" sizes="(max-width: 1023px) 92vw, 600px" width="1400" height="1120" alt="Dra. Mariana e Dr. Daniel sentados lado a lado na DOCS" loading="lazy" data-source="client" data-subject="avaliação"></figure>
+            <figure class="mo-pc__visual"><img src="assets/img/jornada-avaliacao-1120.webp" srcset="assets/img/jornada-avaliacao-640.webp 640w, assets/img/jornada-avaliacao-1120.webp 1120w" sizes="(max-width: 1023px) 92vw, 560px" width="1120" height="1400" alt="Dr. Daniel e Dra. Mariana conversam ao lado da cadeira de atendimento" loading="lazy" data-source="client" data-subject="avaliação"></figure>
           </li>
           <li class="mo-pc__step">
             <h3><span class="step__n">02</span>Planejamento</h3>
             <p>Definir possibilidades e indicação de forma individualizada.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/jornada-planejamento-1400.webp" srcset="assets/img/jornada-planejamento-800.webp 800w, assets/img/jornada-planejamento-1400.webp 1400w" sizes="(max-width: 1023px) 92vw, 600px" width="1400" height="1120" alt="Paciente e dentista avaliam o sorriso em um tablet" loading="lazy" data-source="client" data-subject="planejamento"></figure>
+            <figure class="mo-pc__visual"><img src="assets/img/jornada-planejamento-1120.webp" srcset="assets/img/jornada-planejamento-640.webp 640w, assets/img/jornada-planejamento-1120.webp 1120w" sizes="(max-width: 1023px) 92vw, 560px" width="1120" height="1400" alt="Paciente e dentista avaliam o sorriso em um tablet" loading="lazy" data-source="client" data-subject="planejamento"></figure>
           </li>
           <li class="mo-pc__step">
             <h3><span class="step__n">03</span>Tratamento</h3>
             <p>Executar o plano indicado com acompanhamento próximo.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/jornada-tratamento-1400.webp" srcset="assets/img/jornada-tratamento-800.webp 800w, assets/img/jornada-tratamento-1400.webp 1400w" sizes="(max-width: 1023px) 92vw, 600px" width="1400" height="1120" alt="Dr. Daniel e Dra. Mariana conversam ao lado da cadeira de atendimento" loading="lazy" data-source="client" data-subject="tratamento"></figure>
+            <figure class="mo-pc__visual"><img src="assets/img/jornada-tratamento-1120.webp" srcset="assets/img/jornada-tratamento-640.webp 640w, assets/img/jornada-tratamento-1120.webp 1120w" sizes="(max-width: 1023px) 92vw, 560px" width="1120" height="1400" alt="Sala de atendimento da DOCS com vista para a Ponte Estaiada" loading="lazy" data-source="client" data-subject="tratamento"></figure>
           </li>
           <li class="mo-pc__step">
             <h3><span class="step__n">04</span>Acompanhamento</h3>
             <p>Revisões e orientações para preservar saúde e resultado.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/jornada-acompanhamento-1400.webp" srcset="assets/img/jornada-acompanhamento-800.webp 800w, assets/img/jornada-acompanhamento-1400.webp 1400w" sizes="(max-width: 1023px) 92vw, 600px" width="1400" height="1120" alt="Dr. Daniel e Dra. Mariana sorrindo na sala de atendimento da DOCS" loading="lazy" data-source="client" data-subject="acompanhamento"></figure>
+            <figure class="mo-pc__visual"><img src="assets/img/jornada-acompanhamento-1120.webp" srcset="assets/img/jornada-acompanhamento-640.webp 640w, assets/img/jornada-acompanhamento-1120.webp 1120w" sizes="(max-width: 1023px) 92vw, 560px" width="1120" height="1400" alt="Dra. Mariana e Dr. Daniel sentados lado a lado na DOCS" loading="lazy" data-source="client" data-subject="acompanhamento"></figure>
           </li>
         </ol>
       </div>
