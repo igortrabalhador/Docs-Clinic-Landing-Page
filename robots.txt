@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docs-clinic-lp.comunicacao-d1d.workers.dev/sitemap.xml

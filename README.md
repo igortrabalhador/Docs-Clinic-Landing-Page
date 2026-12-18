@@ -48,7 +48,10 @@ envia `video_open`; abrir o mapa envia `map_open`.
 - Depoimentos em vídeo: substituir/ampliar para 3 a 5 relatos curtos com legenda embutida.
 - No ar pela Cloudflare (Worker `docs-clinic-lp`, configurado em `wrangler.jsonc`) em
   https://docs-clinic-lp.comunicacao-d1d.workers.dev/ — cada push na branch `main` publica sozinho.
-  Quando o domínio final estiver definido, trocar `og:image`, `og:url` e a imagem do JSON-LD e ativar o `canonical`.
+  SEO: title/description, canonical, Open Graph (`share.jpg` 1200x630), JSON-LD (WebSite, WebPage, Dentist com
+  doutores e tratamentos, FAQPage), `robots.txt`, `sitemap.xml`, `404.html` e `_headers` (cache e segurança).
+  Ao trocar para o domínio final, substituir `docs-clinic-lp.comunicacao-d1d.workers.dev` em `index.html`,
+  `robots.txt` e `sitemap.xml` e reenviar o sitemap no Google Search Console.
 - Política de privacidade/aviso de cookies (LGPD), já que a página usa GTM, Google Ads e Pixel.
 
 ## Compliance: Casos reais
