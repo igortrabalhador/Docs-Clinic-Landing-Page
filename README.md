@@ -55,7 +55,8 @@ envia `video_open`; abrir o mapa envia `map_open`.
 - Tratamentos: cards empilhados na rolagem (referência "stacking cards"), cada um com vídeo curto real
   (`assets/video/*.mp4`, 7 s, sem áudio, toca só quando visível) e carrossel de resultados (só o "depois").
   Classificação das fotos novas informada pelo cliente: caso com marca DOCS e série do rapaz = híbridas;
-  intraoral = resina; caso "porcelana e resina" ficou no card de híbridas (confirmar com a DOCS).
+  intraoral = resina; o rapaz de bigode é sempre híbrida (confirmado em 18/12/2026; as duas fotos dele
+  que estavam em resina eram repetidas e saíram); caso "porcelana e resina" ficou no card de híbridas (confirmar com a DOCS).
 - Política de privacidade/aviso de cookies (LGPD), já que a página usa GTM, Google Ads e Pixel.
 
 ## Compliance: Casos reais
