@@ -1,0 +1,9 @@
+{
+  // Site estático da DOCS Clinic servido pela Cloudflare (Workers Static Assets).
+  // Não há build: a pasta do repositório é publicada como está.
+  "name": "docs-clinic-lp",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
