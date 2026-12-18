@@ -261,6 +261,89 @@ document.querySelectorAll('[data-slider]').forEach((box) => {
   sync();
 });
 
+/* ---------------------------------------------------------------- 8b. treatments: stacking cards
+   while card N+1 rises over card N, N shrinks to 94% and dims (--p from 0 to 1, written once per frame);
+   the photo frame opens when a card arrives; the short clips load near the viewport and play only while seen */
+document.querySelectorAll('[data-stack]').forEach((stack) => {
+  const items = [...stack.children];
+  const cards = items.map((li) => li.querySelector('.sc'));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const pinned = getComputedStyle(items[0]).position === 'sticky';
+    for (let i = 0; i < items.length; i++) {
+      let p = 0;
+      if (pinned && items[i + 1]) {
+        const a = items[i].getBoundingClientRect(), b = items[i + 1].getBoundingClientRect();
+        p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+      }
+      const v = p.toFixed(3);
+      if (cards[i].style.getPropertyValue('--p') !== v) cards[i].style.setProperty('--p', v);
+      items[i].classList.toggle('is-covered', p > 0.55);
+    }
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  items.forEach((li) => seen.observe(li));
+
+  const videos = [...stack.querySelectorAll('video[data-src]')];
+  const load = (v) => { if (!v.src) { v.src = v.dataset.src; v.load(); } };
+  const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { load(e.target); near.unobserve(e.target); }
+  }), { rootMargin: '400px 0px' });
+  const play = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    const covered = v.closest('.stack__item').classList.contains('is-covered');
+    if (e.isIntersecting && !covered && !reduce.matches) { load(v); v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.5 });
+  videos.forEach((v) => { near.observe(v); play.observe(v); });
+  // a covered card pauses its clip; the uncovered one resumes
+  const mo = new MutationObserver(() => videos.forEach((v) => {
+    const li = v.closest('.stack__item');
+    if (li.classList.contains('is-covered')) v.pause();
+    else if (!reduce.matches && v.src && li.classList.contains('is-in')) {
+      const r = v.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) v.play().catch(() => {});
+    }
+  }));
+  items.forEach((li) => mo.observe(li, { attributes: true, attributeFilter: ['class'] }));
+});
+
+/* ---------------------------------------------------------------- 8c. "Arraste" label that follows the pointer over the photos
+   (mouse only; eased toward the pointer each frame so it trails a little, never on touch) */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce.matches) {
+  const dot = document.createElement('div');
+  dot.className = 'drag-cursor'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = 'Arraste';
+  document.body.append(dot);
+  document.documentElement.classList.add('has-drag-cursor');
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
+  const step = () => {
+    x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    raf = (on || Math.abs(tx - x) > 0.5) ? requestAnimationFrame(step) : 0;
+  };
+  document.querySelectorAll('[data-slider] .tx__track').forEach((t) => {
+    t.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      on = true; tx = e.clientX; ty = e.clientY;
+      if (!dot.classList.contains('is-on')) { x = tx; y = ty; }
+      dot.classList.add('is-on'); if (!raf) raf = requestAnimationFrame(step);
+    });
+    t.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+    t.addEventListener('pointerleave', () => { on = false; dot.classList.remove('is-on', 'is-down'); });
+    t.addEventListener('pointerdown', () => dot.classList.add('is-down'));
+    t.addEventListener('pointerup', () => dot.classList.remove('is-down'));
+  });
+  // the label hides over the arrow buttons, which keep their own cursor
+  document.querySelectorAll('.tx__nav').forEach((n) => n.addEventListener('pointerenter', () => dot.classList.remove('is-on')));
+}
+
 /* ---------------------------------------------------------------- 7. header: folds its info line once the page scrolls */
 {
   let ticking = false;

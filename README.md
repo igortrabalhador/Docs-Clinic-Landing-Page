@@ -52,6 +52,10 @@ envia `video_open`; abrir o mapa envia `map_open`.
   doutores e tratamentos, FAQPage), `robots.txt`, `sitemap.xml`, `404.html` e `_headers` (cache e segurança).
   Ao trocar para o domínio final, substituir `docs-clinic-lp.comunicacao-d1d.workers.dev` em `index.html`,
   `robots.txt` e `sitemap.xml` e reenviar o sitemap no Google Search Console.
+- Tratamentos: cards empilhados na rolagem (referência "stacking cards"), cada um com vídeo curto real
+  (`assets/video/*.mp4`, 7 s, sem áudio, toca só quando visível) e carrossel de resultados (só o "depois").
+  Classificação das fotos novas informada pelo cliente: caso com marca DOCS e série do rapaz = híbridas;
+  intraoral = resina; caso "porcelana e resina" ficou no card de híbridas (confirmar com a DOCS).
 - Política de privacidade/aviso de cookies (LGPD), já que a página usa GTM, Google Ads e Pixel.
 
 ## Compliance: Casos reais
