@@ -224,6 +224,7 @@ document.querySelectorAll('[data-slider]').forEach((box) => {
   const sync = () => {
     const i = idx();
     count.textContent = i + 1;
+    for (let k = 0; k < slides.length; k++) slides[k].classList.toggle('is-active', k === i);
     prev.disabled = i <= 0;
     next.disabled = i >= slides.length - 1;
   };
@@ -314,35 +315,6 @@ document.querySelectorAll('[data-stack]').forEach((stack) => {
   }));
   items.forEach((li) => mo.observe(li, { attributes: true, attributeFilter: ['class'] }));
 });
-
-/* ---------------------------------------------------------------- 8c. "Arraste" label that follows the pointer over the photos
-   (mouse only; eased toward the pointer each frame so it trails a little, never on touch) */
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce.matches) {
-  const dot = document.createElement('div');
-  dot.className = 'drag-cursor'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = 'Arraste';
-  document.body.append(dot);
-  document.documentElement.classList.add('has-drag-cursor');
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
-  const step = () => {
-    x += (tx - x) * 0.22; y += (ty - y) * 0.22;
-    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    raf = (on || Math.abs(tx - x) > 0.5) ? requestAnimationFrame(step) : 0;
-  };
-  document.querySelectorAll('[data-slider] .tx__track').forEach((t) => {
-    t.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      on = true; tx = e.clientX; ty = e.clientY;
-      if (!dot.classList.contains('is-on')) { x = tx; y = ty; }
-      dot.classList.add('is-on'); if (!raf) raf = requestAnimationFrame(step);
-    });
-    t.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
-    t.addEventListener('pointerleave', () => { on = false; dot.classList.remove('is-on', 'is-down'); });
-    t.addEventListener('pointerdown', () => dot.classList.add('is-down'));
-    t.addEventListener('pointerup', () => dot.classList.remove('is-down'));
-  });
-  // the label hides over the arrow buttons, which keep their own cursor
-  document.querySelectorAll('.tx__nav').forEach((n) => n.addEventListener('pointerenter', () => dot.classList.remove('is-on')));
-}
 
 /* ---------------------------------------------------------------- 7. header: folds its info line once the page scrolls */
 {

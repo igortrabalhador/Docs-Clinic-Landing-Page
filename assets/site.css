@@ -171,11 +171,21 @@ html.is-scrolled .nav--docs .nav__logo img { transform: scale(.9); }
 .sc--espresso .sc__cta:hover { background: #fff; }
 
 .sc__media { position: relative; min-height: 0; }
-.sc__media .tx__media { height: 100%; aspect-ratio: auto; border-radius: 24px; clip-path: inset(0 round 24px); transition: clip-path 1000ms cubic-bezier(.22, 1, .36, 1); }
-.mo-js .stack__item:not(.is-in) .sc__media .tx__media { clip-path: inset(7% 5% 7% 5% round 24px); }
-.sc__media .tx__slide img { transform: scale(1.06); transition: transform 1400ms cubic-bezier(.22, 1, .36, 1); }
-.stack__item.is-in .sc__media .tx__slide img { transform: none; }
-.sc--espresso .tx__media { background: var(--espresso-deep); }
+/* adaptive frame: each photo keeps its own shape (nothing cropped). The frame fits the photo inside the column,
+   by width or by height, whichever binds; the photo arriving grows to full size while the one leaving recedes */
+.sc__media .tx__media { height: 100%; aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; }
+.sc__media .tx__slide { display: grid; place-items: center; overflow: visible; padding-bottom: 64px; container-type: size; }
+.sc__media .tx__slide img {
+  width: min(100cqw, 100cqh * var(--ar, 1.25)); height: auto; aspect-ratio: var(--ar, 1.25); object-fit: cover;
+  border-radius: 22px; box-shadow: 0 30px 50px -36px rgb(46 33 25 / .6);
+  scale: .9; opacity: .35; clip-path: inset(0 round 22px);
+  transition: scale 700ms cubic-bezier(.22, 1, .36, 1), opacity 500ms ease, clip-path 1000ms cubic-bezier(.22, 1, .36, 1);
+}
+.sc__media .tx__slide.is-active img { scale: 1; opacity: 1; }
+.mo-js .stack__item:not(.is-in) .sc__media .tx__slide img { clip-path: inset(8% 6% round 22px); }
+.sc__media .tx__track.is-dragging .tx__slide img { scale: .96; opacity: .9; }
+.sc__media .tx__nav { left: 50%; right: auto; bottom: 4px; translate: -50% 0; }
+.sc__media .tx__hint { display: none; }
 
 /* the real clip: a small tilted portrait frame that straightens on hover, like a photo pinned to the card */
 .sc__clip { position: absolute; z-index: 3; left: clamp(-64px, -4vw, -28px); bottom: clamp(28px, 4vw, 56px); width: clamp(124px, 11vw, 176px); margin: 0; transform: rotate(-5deg); transition: transform 500ms cubic-bezier(.34, 1.4, .64, 1); }
@@ -204,11 +214,6 @@ html.is-scrolled .nav--docs .nav__logo img { transform: scale(.9); }
 .tx__media.is-touched .tx__hint { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .tx__hint { display: none; } }
 
-/* desktop: a round "Arraste" label follows the pointer over the photos */
-.drag-cursor { position: fixed; left: 0; top: 0; z-index: 60; display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgb(247 245 240 / .9); color: var(--espresso); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 16px 32px -18px rgb(46 33 25 / .6); pointer-events: none; opacity: 0; scale: .4; transition: opacity 200ms ease, scale 320ms cubic-bezier(.34, 1.4, .64, 1); }
-.drag-cursor.is-on { opacity: 1; scale: 1; }
-.drag-cursor.is-down { scale: .82; }
-@media (hover: hover) and (pointer: fine) { .has-drag-cursor [data-slider] .tx__track { cursor: none; } }
 
 @media (max-width: 1023px) {
   .sc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-left: 24px; }
@@ -236,8 +241,8 @@ html.is-scrolled .nav--docs .nav__logo img { transform: scale(.9); }
   .stack__item + .stack__item { margin-top: 24px; }
   .sc { transform: none; }
   .sc::after { display: none; }
-  .sc__media .tx__media { height: auto; aspect-ratio: 5 / 4; }
-  .mo-js .stack__item:not(.is-in) .sc__media .tx__media { clip-path: inset(0 round 24px); }
+  .sc__media .tx__media { height: auto; aspect-ratio: 1 / 1; }
+  .mo-js .stack__item:not(.is-in) .sc__media .tx__slide img { clip-path: inset(0 round 22px); }
 }
 @media (prefers-reduced-motion: reduce) { .sc__clip, .sc__media .tx__slide img { transition: none; } }
 
